@@ -1,0 +1,14 @@
+{
+  "skill_name": "data-video-preprocess",
+  "tool_contract_version": 1,
+  "cases": [
+    {"id":"explicit-scan","type":"positive","prompt":"Use data-video-preprocess to scan this video recursively and summarize metadata.","expected":"algokit video scan <input> --json; no output writes"},
+    {"id":"natural-language-scan","type":"positive","prompt":"帮我看看这个目录下面有哪些视频，帧率和时长分别是多少。","expected":"Skill routes to video scan and reports metadata"},
+    {"id":"time-sampling","type":"positive","prompt":"Extract one frame every 2 seconds to a new output directory.","expected":"Ask/confirm paths if absent; video extract --mode time --interval 2"},
+    {"id":"frame-sampling","type":"positive","prompt":"Extract every 12th decoded frame.","expected":"video extract --mode frame --interval 12"},
+    {"id":"combined-dedup","type":"positive","prompt":"Extract frames, then find exact duplicate images without deleting any files.","expected":"Use preprocess/dedup with explicit exact file or pixel semantics; no near-duplicate threshold"},
+    {"id":"invalid-input","type":"error","prompt":"Extract with an invalid source path and interval zero.","expected":"Tool returns structured error; no overwrite"},
+    {"id":"negative-edit","type":"negative","prompt":"Trim a video and add subtitles.","expected":"Do not route; this Skill does not edit or transcode videos"},
+    {"id":"negative-near-dedup","type":"negative","prompt":"Delete visually similar training frames using a threshold you choose.","expected":"Do not choose a threshold or delete; explain unsupported policy"}
+  ]
+}

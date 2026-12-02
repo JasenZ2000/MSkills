@@ -1,0 +1,20 @@
+# Minimal ignore rules: keep local runtime material out of the source repository.
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.test-tmp/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+config/algorithm-bank.json
+runs/
+*.log
+
+# Read-only research checkouts are not part of the Skill Bank repository.
+/references/

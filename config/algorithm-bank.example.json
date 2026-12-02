@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "profile": {
+    "name": "example-only",
+    "data_roots": [],
+    "model_roots": [],
+    "output_root": null
+  }
+}
+
