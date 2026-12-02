@@ -1,6 +1,6 @@
 # Roadmap
 
-阶段按风险和真实反馈推进。Phase 1A/1B/2A 已形成首个 alpha 基线。Phase 2B 已完成 Linux 合成媒体 Tool Matrix 和 Windows 对照复核；Linux Codex 最小模型调用已通过，4 项真实 Skill Eval 通过；错误/负向用例待完成。`codex login status` 非零不作为自定义 Provider 不可用证据。Windows Unicode 输出路径缺陷已修复，Windows/Linux 全量测试均 24 passed。跨账户共享/发布尚未验证。任何阶段默认不触发 GPU 或生产 API。
+阶段按风险和真实反馈推进。Phase 1A/1B/2A 已形成首个 alpha 基线。下列 Phase 2B 与 Phase 1C.1/1C.2 验收结论均为历史状态，未因 Track B 开始而变更：Linux 合成媒体 Tool Matrix、4 项 Linux 正向 Skill Eval 和用户级安装/launcher 既有结果按各文档记录；Linux 负向 Eval 与 Linux 用户级 Codex Skill discovery 仍未验证；Runtime 版本绑定和安装更新/回滚/卸载未实现。Windows Unicode 缺陷已修复；历史 24 项测试结果和 Skill Creator 新增后的 Windows 27 项测试结果分别记录，不互相替代。`codex login status` 非零不作为自定义 Provider 不可用证据。跨账户共享和正式发布尚未验证；任何阶段默认不触发 GPU 或生产 API。
 
 ## Phase 0 — 设计完成
 

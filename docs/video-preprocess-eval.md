@@ -2,7 +2,7 @@
 
 ## Fixture/eval definitions
 
-Routing and expected behavior are in `.agents/skills/data-video-preprocess/evals.json`. The fixture for real Codex evaluation was generated synthetically (AVI, 24×24, 5 fps, 5 decoded frames) and was not based on department/customer data. Agent tests ran on Windows with Codex CLI 0.168.0 and the isolated runtime created with `scripts/install_runtime.py --venv NEW_PATH --video` (`algorithm-tools` 0.1.0, OpenCV headless 4.14.0.94; package metadata reports Apache 2.0). No GPU, network service, or scheduler was used.
+Routing and expected behavior are in `.agents/skills/data-video-preprocess/evals/evals.json`. The fixture for real Codex evaluation was generated synthetically (AVI, 24×24, 5 fps, 5 decoded frames) and was not based on department/customer data. Agent tests ran on Windows with Codex CLI 0.168.0 and the isolated runtime created with `scripts/install_runtime.py --venv NEW_PATH --video` (`algorithm-tools` 0.1.0, OpenCV headless 4.14.0.94; package metadata reports Apache 2.0). No GPU, network service, or scheduler was used.
 
 ## Actual Codex runs
 

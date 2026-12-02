@@ -31,7 +31,7 @@ Time sampling decodes sequentially and selects the first frame at/after each tar
 `file` means SHA-256 byte-identical files. `pixel` means decoded pixel arrays exactly identical (same shape and pixel values). Neither identifies visual similarity. Do not choose perceptual/SSIM thresholds or discard candidates without an explicitly approved policy; near-dedup is not implemented.
 
 ## Eval cases
-See `evals.json`. Unit tests establish CLI/tool behavior. Record an Agent case as passed only when the actual Codex session shows Skill activation, the actual CLI invocation, returned JSON, and independently checked artifacts where applicable.
+See `evals/evals.json`. Unit tests establish CLI/tool behavior. Record an Agent case as passed only when the actual Codex session shows Skill activation, the actual CLI invocation, returned JSON, and independently checked artifacts where applicable.
 
 ## Verify and report
 Read the JSON result and the output `run-manifest.json` / `dedup-manifest.json`; verify listed files exist and counts/status agree. Report command, sampling semantics, input/output paths, videos/frames/errors, run ID, manifest path, and limitations. A partial/failed status is not success. Decode errors should be reported, not retried with destructive or unapproved conversion.
