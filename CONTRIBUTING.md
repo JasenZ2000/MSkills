@@ -37,3 +37,7 @@ Use semantic versioning for the package/repository release after Phase 1C define
 - Did the change avoid reference repos and unrelated projects?
 
 
+
+## Agent Skill Eval
+
+For a real Codex evaluation, use `scripts/eval/run_case.py` one case per invocation. Each case must have a unique ID, isolated writable workspace, explicit expected CLI/tool behavior and filesystem assertions. Do not use one batched prompt for unrelated cases. Preserve JSONL/stderr/exit code even on failure; `BLOCKED` is not a pass and RC 1 with empty JSONL is not by itself evidence of an authentication failure. Do not put credentials or unsanitized production paths into committed evidence. Runner unit tests are not a substitute for a real Agent run.
