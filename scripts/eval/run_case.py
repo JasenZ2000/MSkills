@@ -24,6 +24,8 @@ def run_case(*, case_id: str, prompt: str, cwd: Path, evidence_root: Path,
              repo_root: Path | None = None, require_tool: bool = True) -> dict:
     """Run one isolated Codex case and preserve all evidence, including failures."""
     cwd, evidence_root = cwd.resolve(), evidence_root.resolve()
+    if evidence_root == cwd or evidence_root.is_relative_to(cwd):
+        raise ValueError("evidence_root must be outside the Agent-writable cwd")
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,79}", case_id) or case_id in {".", ".."}:
         raise ValueError("case_id must be a simple filesystem-safe identifier")
     case_dir = evidence_root / case_id
@@ -43,7 +45,7 @@ def run_case(*, case_id: str, prompt: str, cwd: Path, evidence_root: Path,
     actual_runtime_version = runtime_version
     started = datetime.now(timezone.utc).isoformat()
     try:
-        proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout, check=False)
+        proc = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout, check=False)
         stdout, stderr, rc = proc.stdout, proc.stderr, proc.returncode
         (case_dir / "stdout.jsonl").write_text(stdout, encoding="utf-8")
         (case_dir / "stderr.txt").write_text(stderr, encoding="utf-8")

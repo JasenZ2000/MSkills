@@ -49,6 +49,18 @@ Phase 1B 已验证 doctor 的 Windows Agent→CLI 链路。Phase 2B 的 Linux �
 
 不建设完整 Asset Registry、Job Manager、Workflow Engine、MCP Server、Web UI、数据库；不接生产 ComfyUI 或调度 API，不运行自动训练，不批量建占位 Skill，不开发 Agent Harness。
 
+## 并行 Track A/B/C — Skill Engineering MVP（本轮）
+
+- **Track A：基础工程完善（未闭合）**：Linux 负向 Agent Eval、Linux 用户级 Skill discovery、Runtime 版本绑定、安装更新/回滚/卸载仍是正式发布条件；不因 Track B 开始而改写验收结论。
+- **Track B：Skill Engineering（MVP）**：新增 `algbank-skill-create`，指导从真实源码/接口证据到边界、工具模式、Skill、Tool Test、Skill Eval 和 review checklist；只使用现有项目规范与 `scripts/eval/run_case.py`，不引入通用编排框架。
+- **Track C：专业能力建设**：下一项候选为 `data-standardize-dataset`，先用 Skill Creator 做设计和小范围验证；本轮不实现、不连接生产 API。
+
+本轮 Skill Creator 的 Eval 数据集覆盖视频脚本、数据集转换、HTTP API、训练框架、协议缺失、同名冲突、未执行测试诚实标记，以及“不应触发作者 Skill”的负例。真实 Agent Eval 仍需逐 case 执行并独立检查产物；静态验证和 fixture 单测不能替代它。
+
 ## Phase 1C.2 — Eval 分项与 BSD 试用准备（进行中）
 
 新增 `scripts/eval/run_case.py`，单 case 留存 Codex JSONL、stderr、退出码、Agent turn/tool event 断言及独立磁盘产物检查；新增 `docs/eval-runner.md`。Runner 自身单测不作为 Agent Eval 证据。Linux 负例及用户级真实 Skill discovery 仍待使用已配置 Linux Codex 环境执行。安装更新/回滚/卸载尚未自动化，不能宣称分发生命周期闭合。BSD 预处理指南见 `docs/guides/bsd-video-preprocess.md`。详见 `test-results/phase1c2-status.md`。
+
+### Skill Creator real Eval evidence
+
+The design-only `dataset-design` case was run once with real Codex and independently inspected; seven other cases remain `NOT TESTED`. Evidence and scope are documented in `docs/skill-create-eval.md`. This is not a release or Track A closure claim.

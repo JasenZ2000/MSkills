@@ -1,6 +1,6 @@
 # Phase 1C.2 Eval Runner
 
-Run one case at a time from a disposable writable directory. Preserve each case under a new evidence root; case IDs are filesystem-safe and artifact checks are confined to the supplied `--cwd`.
+Run one case at a time from a disposable writable directory. Preserve each case under a new evidence root **outside the Agent-writable cwd**; case IDs are filesystem-safe and artifact checks are confined to the supplied `--cwd`.
 
 ```powershell
 python scripts/eval/run_case.py `

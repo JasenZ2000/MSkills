@@ -41,3 +41,8 @@ Use semantic versioning for the package/repository release after Phase 1C define
 ## Agent Skill Eval
 
 For a real Codex evaluation, use `scripts/eval/run_case.py` one case per invocation. Each case must have a unique ID, isolated writable workspace, explicit expected CLI/tool behavior and filesystem assertions. Do not use one batched prompt for unrelated cases. Preserve JSONL/stderr/exit code even on failure; `BLOCKED` is not a pass and RC 1 with empty JSONL is not by itself evidence of an authentication failure. Do not put credentials or unsanitized production paths into committed evidence. Runner unit tests are not a substitute for a real Agent run.
+
+
+## Skill Engineering
+
+新 Skill 必须从实际源代码、接口文档或经确认的流程证据开始。提交前说明 Skill 与既有能力的重叠检查、Independent Tool/Service Client/Framework Adapter/Guidance-only 边界选择、正负触发、Tool Test 与 Skill Eval。未知协议、参数、阈值和破坏性行为标为待确认，不凭空补齐；未执行的测试标为 NOT TESTED。使用隔离 synthetic/mock 数据，禁止把生产日志、凭证、权重或个人路径纳入 Skill/eval。
