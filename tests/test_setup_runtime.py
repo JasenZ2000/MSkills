@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import ast
 import json
 import runpy
 import subprocess
@@ -9,6 +10,13 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 setup_runtime = runpy.run_path(str(ROOT / "scripts" / "setup_runtime.py"))
+
+
+def test_bootstrap_entrypoints_parse_with_python39_grammar():
+    # The bootstrap must remain usable before the separately managed Runtime exists.
+    for source in (ROOT / "scripts" / "setup_runtime.py",
+                   ROOT / ".agents" / "skills" / "algbank-setup" / "scripts" / "setup.py"):
+        ast.parse(source.read_text(encoding="utf-8"), filename=str(source), feature_version=(3, 9))
 
 
 def _candidate(cli: Path, python: Path | None = None, capabilities=("core", "video")):
