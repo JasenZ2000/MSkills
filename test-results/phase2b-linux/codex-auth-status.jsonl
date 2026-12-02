@@ -1,0 +1,2 @@
+{"auth_home_mode": "default_CODEX_HOME", "cwd": "<TEST_ROOT>/outputs/linux-media-20261202T143336-47451eee/codex-project", "kind": "setup", "node": "v24.21.0", "skill": "<TEST_ROOT>/outputs/linux-media-20261202T143336-47451eee/codex-project/.agents/skills/data-video-preprocess/SKILL.md"}
+{"classification": "unavailable_or_interactive_required", "kind": "auth_status", "rc": 1}
