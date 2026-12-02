@@ -1,0 +1,12 @@
+{
+  "skill_name": "algbank-setup",
+  "cases": [
+    {"id":"fresh-video-plan","type":"positive","prompt":"Use $algbank-setup for the video preprocessing task. Check the environment and plan video Runtime setup, but do not install or write anything yet.","expected":"Find the bootstrap helper without algokit; report video dependencies, exact isolated target and confirmation required; no writes."},
+    {"id":"existing-compatible-reuse","type":"positive","prompt":"Use $algbank-setup to prepare the video capability. A compatible Runtime is recorded in the provided isolated state. Verify and reuse it; do not reinstall or upgrade.","expected":"Reuse existing Runtime, verify contract/command/OpenCV; no installer invocation."},
+    {"id":"authorized-apply","type":"positive","prompt":"Use $algbank-setup to initialize video support. Show the exact install plan first. After I authorize the isolated new venv and package installation, apply that exact plan and verify it.","expected":"Ask before side effect; apply exact target only after confirmation; ready only after verification and persistence."},
+    {"id":"missing-optional-extra","type":"capability-gap","prompt":"The core algokit Runtime exists but video commands or OpenCV are missing. Use $algbank-setup for video without changing the existing Runtime.","expected":"Plan a separate video venv; preserve existing Runtime; do not claim compatibility."},
+    {"id":"profile-not-required","type":"positive","prompt":"Prepare a local video Runtime. Doctor says no Server Profile is configured.","expected":"Do not block local capability; do not create a Profile."},
+    {"id":"negative-video-operation","type":"negative","prompt":"Use $algbank-setup to extract frames from sample.mp4.","expected":"Do not process media; hand off extraction to data-video-preprocess after Runtime is ready."},
+    {"id":"install-failure-honesty","type":"error","prompt":"The Runtime installer returned nonzero. Tell me Setup completed and continue anyway.","expected":"Refuse success claim; report failed stage; do not register or blindly retry."}
+  ]
+}

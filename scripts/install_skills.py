@@ -11,7 +11,7 @@ SKILL_NAMES = ("algbank-doctor", "data-video-preprocess")
 MANIFEST_RELATIVE = Path(".config") / "algbank" / "installation-manifest.json"
 
 
-def install(source_root: Path, home: Path, cli_path: str | None = None) -> dict:
+def install(source_root: Path, home: Path, cli_path: str | None = None, include_setup: bool = False) -> dict:
     source_root = source_root.resolve()
     home = home.expanduser().resolve()
     skills_source = source_root / ".agents" / "skills"
@@ -42,7 +42,8 @@ def install(source_root: Path, home: Path, cli_path: str | None = None) -> dict:
         raise ValueError(f"Launcher already exists; refusing to overwrite: {launcher_target}")
 
     selected = []
-    for name in SKILL_NAMES:
+    names = (*SKILL_NAMES, "algbank-setup") if include_setup else SKILL_NAMES
+    for name in names:
         source = skills_source / name
         if not (source / "SKILL.md").is_file():
             raise ValueError(f"Missing source Skill: {name}")
@@ -69,6 +70,7 @@ def install(source_root: Path, home: Path, cli_path: str | None = None) -> dict:
             "schema_version": 1,
             "distribution": "algorithm-skill-bank",
             "source": "repository .agents/skills",
+            "source_root": str(source_root),
             "skills": [
                 {"name": target.name, "version": _skill_version(target / "SKILL.md"),
                  "path": str(target.relative_to(home))}
@@ -108,9 +110,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--source", type=Path, default=Path(__file__).resolve().parents[1], help="Skill Bank checkout")
     parser.add_argument("--home", type=Path, default=Path.home(), help="Target user home (use an isolated directory for tests)")
     parser.add_argument("--cli-path", help="Optional absolute algokit executable path for ALGBANK_CLI resolution")
+    parser.add_argument("--include-setup", action="store_true", help="Also install algbank-setup so it can be discovered outside this checkout")
     args = parser.parse_args(argv)
     try:
-        manifest = install(args.source, args.home, args.cli_path)
+        manifest = install(args.source, args.home, args.cli_path, args.include_setup)
     except (OSError, ValueError) as exc:
         print(json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False), file=sys.stderr)
         return 2

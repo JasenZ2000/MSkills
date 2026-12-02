@@ -41,6 +41,15 @@ SCP/SSH alias 与密钥/host-key 规则、服务器路径、共享目录、调�
 
 ## 用户级 Skill 分发（Phase 1C.1 验证中）
 
-开发源仍唯一为仓库 `.agents/skills/`。`scripts/install_skills.py --home <isolated-or-user-home> --cli-path <absolute-algokit>` 只安装本项目两个已存在 Skills 到 `<home>/.agents/skills/`，并在 `<home>/.config/algbank/installation-manifest.json` 记录 Skill/tool 版本、contract 和受管理文件。发现任一同名目录或已有 manifest 即拒绝覆盖。CLI 路径可登记到 manifest，调用方可通过 `ALGBANK_CLI` 显式选择该 Runtime；不要求激活其 venv。
+开发源仍唯一为仓库 `.agents/skills/`。`scripts/install_skills.py --home <isolated-or-user-home> --cli-path <absolute-algokit>` 默认安装 doctor 和视频两个 Skills；指定 `--include-setup` 时同时安装可选的 Setup Skill 到 `<home>/.agents/skills/`，并在 `<home>/.config/algbank/installation-manifest.json` 记录 Skill/tool 版本、contract 和受管理文件。发现任一同名目录或已有 manifest 即拒绝覆盖。CLI 路径可登记到 manifest，调用方可通过 `ALGBANK_CLI` 显式选择该 Runtime；不要求激活其 venv。
 
 Linux 用户级安装器同时提供 `~/.local/bin/algbank` 稳定 Launcher：默认从 manifest 解析 Runtime 绝对路径，`ALGBANK_CLI` 有优先覆盖权。Windows Agent 验证通过 `ALGBANK_CLI` 绝对路径调用；Linux launcher 在隔离 HOME 直接执行 version JSON 已实测通过；Linux Codex 用户级 discovery 仍待补。卸载/更新操作目前不自动化。任何清理器必须只处理 manifest 中登记的文件，拒绝符号链接逃逸，并保留未知文件/目录；不得对真实用户 HOME 做未授权安装。
+
+
+## Per-user Runtime record and Setup
+
+`algbank-setup` is a standard-library bootstrap and does not depend on `algokit`. It checks, in order, the per-user Runtime record, the optional user-level Skill installation manifest, explicit `ALGBANK_CLI`, PATH, and conventional per-user venv locations. It does not scan arbitrary drives. A candidate is reusable only after version JSON, Tool Contract V1, `doctor --json`, required command help, and required optional dependency imports pass. `doctor.status=needs_configuration` alone does not disqualify a local Runtime.
+
+The Runtime locator is stored atomically at `%LOCALAPPDATA%\AlgorithmSkillBank\runtime.json` on Windows and `$XDG_CONFIG_HOME/algbank/runtime.json` (default `~/.config/algbank/runtime.json`) on Linux. New venvs are placed under `%LOCALAPPDATA%\AlgorithmSkillBank\runtimes` or `$XDG_DATA_HOME/algbank/runtimes` (default `~/.local/share/algbank/runtimes`). The record contains local CLI/Python paths, tool and contract versions, verified capabilities, source checkout and verification time; it contains no credentials or dataset content. Setup writes the record only after successful post-install verification, or after explicitly registering a verified reusable Runtime.
+
+Setup defaults to read-only planning. Any apply call must echo the exact reviewed action and target. Existing compatible environments are reused; incompatible environments are never upgraded or overwritten. Missing optional capabilities result in a separate venv. Runtime updates, removal, rollback and formal release pinning remain separate lifecycle work and are not implemented here.

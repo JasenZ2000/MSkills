@@ -4,10 +4,10 @@
 
 ## 当前状态（2026-12-02）
 
-- 已有 3 个项目级 Skills：`algbank-doctor`、`data-video-preprocess`、`algbank-skill-create`。
+- 已有 4 个项目级 Skills：`algbank-doctor`、`algbank-setup`、`data-video-preprocess`、`algbank-skill-create`。
 - `algorithm-tools` Python Package、统一 `algokit` CLI 与 Tool Contract V1 已建立；视频依赖为可选 Runtime 依赖。
 - 当前提交线包含 Phase 2B / Phase 1C.2 部分工程变更与 Skill Engineering MVP；**不是正式部门发布版本**。
-- Windows 本机当前测试：27 pytest passed；静态 Skill 验证通过。Skill Creator 仅有 1/8 个真实 Agent Eval case 通过；其他 case 仍是 NOT TESTED。
+- Windows 本机最近完整测试：35 pytest passed；静态 Skill 验证通过。Skill Creator 仅有 1/8 个真实 Agent Eval case 通过；其他 case 仍是 NOT TESTED。
 - Linux 负向 Agent Eval、Linux 用户级 Codex Skill discovery、Runtime 版本绑定、安装更新/回滚/卸载仍未闭合，是正式发布的前置事项。历史状态和证据见 [Roadmap](docs/roadmap.md) 与 [Phase 1C.2 状态](test-results/phase1c2-status.md)。
 
 ## 项目目录
@@ -27,8 +27,19 @@ references/        本机只读研究 checkout；被 Git 忽略，不随本仓�
 ## Skills
 
 - [algbank-doctor](.agents/skills/algbank-doctor/SKILL.md)：只读诊断 Bank CLI、契约、Codex 和本机配置状态。
+- [algbank-setup](.agents/skills/algbank-setup/SKILL.md)：按专业 Skill 所需能力查找/复用 Runtime；缺失时先展示隔离安装计划，获得授权后安装、验证并记录路径。
 - [data-video-preprocess](.agents/skills/data-video-preprocess/SKILL.md)：扫描视频、按时间/帧间隔抽帧、文件/像素级精确去重。BSD 试用说明见 [视频预处理指南](docs/guides/bsd-video-preprocess.md)，行为 Eval 定义位于 `.agents/skills/data-video-preprocess/evals/evals.json`。
 - [algbank-skill-create](.agents/skills/algbank-skill-create/SKILL.md)：指导将已有研发工程转化为符合本仓库规范的独立能力；Eval 定义和当前证据见 [Skill Creator Eval](docs/skill-create-eval.md)。
+
+## Quick start: natural-language Runtime setup
+
+在支持 Setup Skill 的 Codex 会话中，可说“为视频预处理检查并准备 Runtime”。`algbank-setup` 先只读查找兼容 Runtime 并给出计划；新建隔离环境或登记复用环境前，会展示操作并等待明确授权。完成后专业 Skill 可继续原任务。普通本地视频操作不要求先创建 Server Profile。用户级独立安装 Setup（可选；项目级 Skill 无需安装）：
+
+```powershell
+python scripts/install_skills.py --include-setup
+```
+
+安装器拒绝覆盖现有同名 Skill、Launcher 或 manifest。Setup 不是 Runtime 安装器的替代品，而是其前置引导/验证层。
 
 ## Quick start: isolated Runtime
 
@@ -68,7 +79,7 @@ python -m compileall -q src scripts tests
 
 - [Contributing](CONTRIBUTING.md) / [AGENTS.md](AGENTS.md)：开发、安全及协作约定。
 - [Architecture](docs/architecture.md)、[Skill Spec](docs/skill-spec.md)、[Tool Spec](docs/tool-spec.md)。
-- [Runtime Config](docs/runtime-config.md)、[Security](docs/security.md)。
+- [Runtime Config](docs/runtime-config.md)、[Security](docs/security.md)、[首次使用反馈](docs/first-use-runtime-feedback.md)、[Setup Skill Eval](docs/algbank-setup-eval.md)。
 - [Roadmap](docs/roadmap.md)、[本地参考工程分析](docs/reference-analysis.md)。
 - [Linux Validation](docs/linux-validation.md)、[Video Compatibility](docs/video-compatibility.md)、[Video Skill Eval](docs/video-preprocess-eval.md)。
 

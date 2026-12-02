@@ -3,7 +3,7 @@ name: data-video-preprocess
 description: Scan videos, extract frames by time or frame interval, and identify exact or pixel-identical duplicate images using algokit. Use for video dataset preparation; not for video editing, near-duplicate semantic filtering, remote/GPU jobs, or deleting files.
 metadata:
   tool_contract_version: "1"
-  skill_version: "0.1.0"
+  skill_version: "0.1.1"
 ---
 
 # Data Video Preprocess
@@ -16,8 +16,8 @@ Use for local video discovery/metadata, frame extraction, repeat-image identific
 ## Before running
 1. Clarify input path, desired output directory, recursive scope, and sampling rule. For interval sampling ask whether the interval means seconds (`--mode time`) or decoded frames (`--mode frame`).
 2. Confirm output is a new directory. The tool refuses to overwrite. Source media is read-only.
-3. Check `algokit version --json`, `algokit doctor --json`; video support requires the optional `algorithm-tools[video]` runtime extra (for a new isolated environment, `scripts/install_runtime.py --venv NEW_PATH --video`). If `algokit` is not on PATH, use an explicitly configured `ALGBANK_CLI` executable; on Linux user-level installations, the stable launcher is `~/.local/bin/algbank` and reads the CLI path from its installation manifest. The launcher honors `ALGBANK_CLI` as an override. If neither is available, ask the maintainer to expose the isolated runtime CLI; do not silently fall back to another Python environment or import the source tree. Never install into a global/Conda environment without authorization.
-4. Use `algokit video scan INPUT --json` for a read-only inventory first when scope or media validity is uncertain.
+3. Ask `algbank-setup` to run its read-only Runtime check for the `video` capability. Use the verified `selected_runtime.cli_path` for commands, even when it is not on PATH. If no compatible Runtime exists, hand off to `algbank-setup`; show its exact plan and obtain installation/registration authorization before it applies anything. After Setup returns `ready`, continue this task in the same conversation. Never ask the user to set `ALGBANK_CLI`, switch Conda, or install packages manually as a workaround.
+4. Use the resolved CLI's `version --json`, `doctor --json`, and `video scan INPUT --json` for a read-only inventory first when scope or media validity is uncertain. `doctor.configuration.status=missing` does not block local work with explicit paths; only tasks that actually require a configured service/profile should stop for that reason.
 
 ## Commands
 - Scan recursively by default: `algokit video scan INPUT --json`; use `--no-recursive` for direct children only.

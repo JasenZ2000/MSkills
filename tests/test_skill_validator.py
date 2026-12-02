@@ -18,7 +18,7 @@ def test_repository_skills_pass_static_validation():
         check=False,
     )
     assert result.returncode == 0, result.stderr
-    assert "validated 3 Skill" in result.stdout
+    assert "validated 4 Skill" in result.stdout
 
 
 def test_validator_rejects_directory_name_mismatch(tmp_path):

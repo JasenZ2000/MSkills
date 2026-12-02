@@ -13,12 +13,21 @@ def main() -> int:
         executable = Path(override).expanduser()
     else:
         config_home = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config"))
+        runtime_path = config_home / "algbank" / "runtime.json"
         manifest_path = config_home / "algbank" / "installation-manifest.json"
+        configured = None
         try:
-            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-            configured = manifest["runtime"]["cli_path"]
+            runtime = json.loads(runtime_path.read_text(encoding="utf-8"))
+            configured = runtime["runtime"]["cli_path"]
+        except FileNotFoundError:
+            try:
+                manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+                configured = manifest["runtime"]["cli_path"]
+            except (OSError, ValueError, KeyError, TypeError) as exc:
+                print(f"algbank launcher: cannot read configured Runtime from {runtime_path} or {manifest_path}", file=sys.stderr)
+                return 2
         except (OSError, ValueError, KeyError, TypeError) as exc:
-            print(f"algbank launcher: cannot read configured Runtime from {manifest_path}", file=sys.stderr)
+            print(f"algbank launcher: invalid Runtime record at {runtime_path}", file=sys.stderr)
             return 2
         if not configured:
             print("algbank launcher: no algokit CLI recorded; reinstall with --cli-path", file=sys.stderr)
