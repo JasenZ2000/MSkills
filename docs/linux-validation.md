@@ -24,7 +24,8 @@
 | Skill 静态验证 / compileall | PASS | 2 Skills + 模板通过项目静态 validator；`compileall` RC 0。 |
 | `uv lock --check`（Linux） | BLOCKED | Linux 无 `uv`。Windows 使用 uv 0.11.3 执行 `uv lock --check --offline` RC 0。 |
 | Linux 合成视频 Tool Matrix | PASS | AVI/MJPEG、MP4/H.264、scan、time/frame、file/pixel dedup、preprocess+dedup、损坏/缺失/非法/冲突/路径特殊字符、输入 hash 与 manifest 对账均实测。媒体矩阵 JSONL 共 57 行（56 条执行/断言事件 + summary），summary PASS、断言失败 0。 |
-| Linux Codex Skill Eval | NOT TESTED（待重试） | 先前仅观察到 `codex login status` RC 1；该结果不能判定自定义 Provider 的模型调用能力。此前隔离 HOME exec RC 124 且 JSONL 空，不计证据。按维护者最新确认，后续使用既有交互配置、`--skip-git-repo-check --json` 做最小真实调用，不重新登录或改配置。 |
+| Linux Codex model smoke | PASS | 既有交互式配置下，`codex exec --skip-git-repo-check --json --sandbox workspace-write` 返回预期，9 行事件含 `turn.completed`。未登录、未改配置；`login status` RC 1 不作 Provider 不可用判断。 |
+| Linux Codex Skill Eval | PARTIAL | scan、time、frame、抽帧+pixel dedup 共 4 个真实案例通过；错误和负向案例未测。真实事件留在服务器隔离测试区。 |
 | VFR / 原始 H.264 / 生产数据 / 共享安装 | NOT TESTED | 本轮未执行。 |
 
 安装器重试成功耗时 16 秒；日志、版本、CLI JSON 和完整 pytest 结果在 `test-results/phase2b-linux/runtime-installer*.log`。媒体矩阵 JSONL、Codex 授权状态日志也保留在该目录及服务器原始日志目录。媒体 fixture 和输出不删除，供维护者复核。首次媒体脚本错误假定 scan JSON 有 `status` 字段而中止；按真实 schema 修正测试脚本后重新运行，最终 56 events 全部断言通过。该次脚本错误不算产品缺陷或通过证据。
@@ -46,5 +47,5 @@ OpenAI Codex 技能文档描述仓库 `.agents/skills`、用户 `$HOME/.agents/s
 ## 后续项
 
 1. 安装器现已在全新隔离 venv 端到端 PASS（缓存命中，16 秒）；网络首次下载慢于 120 秒的限制应作为环境注意事项记录。
-2. 使用已运行交互式 Codex 的账户和既有 Provider，`codex exec --skip-git-repo-check --json` 重试最小请求；不得依据 `login status` 推断不可用，不重新登录或改配置。成功后继续真实 Skill Eval。
-3. 评估 Windows Unicode 输出目录已复现的缺陷，见 `video-compatibility.md`；不得误归因 Linux。
+2. 模型 smoke 与四个正向 Skill Eval 已通过；错误及负向 Agent Eval 尚待完成。不得依据 `login status` 推断 Provider 不可用。
+3. Windows Unicode 输出修复已实现，24 项 Windows 测试通过；Linux 修复快照回归仍待完成，见 `video-compatibility.md`。

@@ -149,16 +149,33 @@ def extract(source: str, output: str, mode: str, interval: float | int,
                 filename = f"{video_index:04d}_{video.stem}_{frame_index:08d}.{image_format.lower()}"
                 destination = output_dir / filename
                 parameters = [cv2.IMWRITE_JPEG_QUALITY, jpeg_quality] if image_format.lower() == "jpg" else []
-                if cv2.imwrite(str(destination), frame, parameters):
+                created_output = False
+                try:
+                    encoded_ok, encoded = cv2.imencode(destination.suffix, frame, parameters)
+                    if not encoded_ok:
+                        raise OSError("OpenCV image encoder failed")
+                    # Python's Path API handles Unicode paths consistently on Windows.
+                    created_output = False
+                    with destination.open("xb") as image_file:
+                        created_output = True
+                        image_file.write(encoded.tobytes())
+                except (OSError, ValueError, cv2.error):
+                    if created_output:
+                        try:
+                            destination.unlink(missing_ok=True)
+                        except OSError:
+                            pass
+                    errors.append({"video": str(video), "frame_index": frame_index,
+                                   "error": "image_write_failed"})
+                    frame_index += 1
+                    continue
+                else:
                     timestamp = frame_index / fps if fps > 0 else None
                     records.append({"video": str(video), "output": str(destination),
                                     "frame_index": frame_index, "timestamp_seconds": timestamp,
                                     "status": "written"})
                     outputs.append(str(destination))
                     saved += 1
-                else:
-                    errors.append({"video": str(video), "frame_index": frame_index,
-                                   "error": "image_write_failed"})
             frame_index += 1
         capture.release()
         if frame_index == 0:

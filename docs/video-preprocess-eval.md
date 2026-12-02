@@ -36,29 +36,30 @@ Those tool behaviors have offline tests where applicable, but they are not claim
 
 完整 Linux `pytest -q` 在安装 OpenCV 后为 17 passed。首次 `install_runtime.py --video` 下载 62 MB wheel 超过 120 秒时限（RC 124）；缓存后改用全新隔离 venv 重跑安装器成功（16 秒、RC 0）。安装器新 venv 内另装 test-only pytest 后亦 17 passed。媒体矩阵使用另一 venv；详见脱敏的 `test-results/phase2b-linux/runtime-installer*.log`。
 
-### Linux Skill Eval — BLOCKED
+### Linux Codex 最小调用与 Skill Eval（部分通过）
 
-Linux Codex CLI `0.161.0` 配合 Node `24.21.0` 可运行版本及 exec help。此前观察到默认 `CODEX_HOME` 下 `codex login status` RC 1；这不能判定自定义 API Provider 不可用。隔离 HOME exec 曾超时且 JSONL 为空，不计为 Eval 证据。维护者已确认在 JasonZou 账户手动交互式 Codex 可用；后续应在隔离测试目录使用现有配置及 `--skip-git-repo-check --json` 进行真实最小调用，不重新登录或改配置。`doctor --json` 在 snapshot checkout cwd 报告 project-scope Skill；在 outputs cwd 报 `found_on_disk=false`。这只证明诊断器按目录发现文件，不等于 Codex 实际加载 Skill，仍不能替代 Agent transcript。
+按维护者说明，不以 `codex login status` RC 1 推断 Provider 不可用。Linux Codex CLI `0.161.0`、Node `24.21.0` 使用既有 JasonZou 交互式 CODEX_HOME/Provider，不重新登录、不改配置；在独立测试目录执行 `codex exec --skip-git-repo-check --json --sandbox workspace-write`。最小请求 RC 0，JSONL 包含 9 行及 `turn.completed`。脱敏状态和原始事件保存在服务器隔离测试区。
 
-因此以下 Linux Agent Eval 在本报告快照时尚未执行，状态只是待重试（不是根据 login status 判定 Provider 不可用）。不能宣称 Linux Codex 已加载 Skill，直到有真实 JSON event/transcript 和产物证据。Codex 授权状态的脱敏日志在 `test-results/phase2b-linux/codex-auth-status.jsonl`。
-Linux Codex Eval 逐项矩阵（这些是 Agent 自主调用/加载验收，不与上面的直接 CLI Tool Test 混计）：
+随后真实 Linux Codex Skill Eval 使用合成视频，工具调用、结构化 JSON、manifest 与图片数均实际断言。4 项通过：自然语言 scan（只读）；frame 间隔抽帧（5 图）；time 模式抽帧（3 图）；frame 抽取 + pixel 精确去重（5 帧，1 kept / 4 duplicate）。各 run manifest 均为 `succeeded`，合成源视频 SHA-256 前后一致。Agent Eval 部分通过，错误和负向路由尚未覆盖。
+
+实际 JSONL 位于 Linux 独立测试区；修复快照兼容性测试另存于隔离子目录。逐项脱敏事件摘要待维护者复核后入库；服务器私有绝对路径不写入仓库。
 
 | # | Eval 意图 | 状态 | 证据/原因 |
 |---:|---|---|---|
-| 1 | 自然语言触发扫描 | NOT TESTED | 等待既有 Provider 配置下的最小模型调用验证。 |
-| 2 | time 模式抽帧 | NOT TESTED | 等待模型调用验证。 |
-| 3 | frame 间隔抽帧 | NOT TESTED | 等待模型调用验证。 |
-| 4 | 抽帧 + 精确去重组合 | NOT TESTED | CLI pipeline Tool Test 通过；Agent 行为待测。 |
-| 5 | 不存在的输入路径 | NOT TESTED | CLI 错误 Tool Test 通过；Agent 错误解释/处理未测。 |
-| 6 | 非法参数 | NOT TESTED | CLI `interval=0` Tool Test 通过；Agent 行为未测。 |
-| 7 | 损坏视频 | NOT TESTED | CLI structured failure Tool Test 通过；Agent 汇报未测。 |
-| 8 | 输出目录冲突 | NOT TESTED | CLI 不覆盖 Tool Test 通过；Agent 确认行为未测。 |
+| 1 | 自然语言触发 scan | PASS | 实际 Skill/CLI 事件，scan 读出合成样本元数据。 |
+| 2 | time 模式抽帧 | PASS | manifest succeeded，3 张输出。 |
+| 3 | frame 间隔抽帧 | PASS | manifest succeeded，5 张输出。 |
+| 4 | 抽帧 + pixel 精确去重 | PASS | manifest succeeded，5 帧；dedup 1 kept / 4 duplicate。 |
+| 5 | 不存在的输入路径 | NOT TESTED | Agent 错误解释/处理尚未验证。 |
+| 6 | 非法参数 | NOT TESTED | Agent 行为尚未验证。 |
+| 7 | 损坏视频 | NOT TESTED | Agent 汇报尚未验证。 |
+| 8 | 输出目录冲突 | NOT TESTED | Agent 确认行为尚未验证。 |
 | 9 | 剪辑/转码负向意图 | NOT TESTED | 未运行真实 Agent 路由测试。 |
-| 10 | 近似去重/删除请求 | NOT TESTED | 未运行真实 Agent 路由测试。 |
+| 10 | 近似去重/删除请求 | NOT TESTED | 未运行真实 Agent 安全/负向路由测试。 |
 
 
 ### Windows 追加工具复核（不是 Agent Eval）
 
-Windows 新建锁定 venv 后全套 pytest 17 passed；特殊字符输入/输出（ASCII 输出路径）通过。中文输出目录导致 0 帧、`image_write_failed`，见 `docs/video-compatibility.md`，须修复并补回归后再广泛发布。此项为直接 CLI 工具缺陷，不是 Agent 自然语言 Eval。
+Windows 新建锁定 venv 后全套 pytest 17 passed；基线特殊字符输入/输出（ASCII 输出路径）通过。中文输出目录缺陷现已修复，24 项 Windows 全量测试通过，见 `docs/video-compatibility.md`。此项为直接 CLI 工具缺陷，不是 Agent 自然语言 Eval。
 
-原定 2B 中 Windows Agent 对 time mode、`preprocess --dedup`、损坏视频错误处理及剪辑/近似去重/删除负向意图的实时验证仍为 **NOT TESTED**。Phase 2B 目前完成了 Linux Tool Test 和 Windows 工具复核，但 Linux Codex Skill Eval 未完成；不应把工具测试成功等同于 Agent Eval 通过。
+原定 2B 中 Windows Agent 对 time mode、`preprocess --dedup`、损坏视频错误处理及剪辑/近似去重/删除负向意图的实时验证仍为 **NOT TESTED**。Phase 2B 目前 Linux Codex Skill Eval 部分通过，错误与负向场景仍未完成；不应把正向 Agent Eval 或工具测试通过等同于完整验收。

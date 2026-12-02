@@ -107,3 +107,50 @@ def test_preprocess_combines_extraction_and_dedup_without_deletion(tmp_path):
     dmanifest=Path(result["dedup"]["manifest"])
     assert dmanifest.is_file()
     assert len(list(output.glob("*.jpg")))==4
+
+
+def test_extract_unicode_input_and_output_paths(tmp_path):
+    from algorithm_tools.video import extract
+    source = tmp_path / "输入 & [样本].avi"
+    make_video(source, frames=3)
+    output = tmp_path / "输出 目录 & [结果]"
+    result = extract(str(source), str(output), "frame", 1)
+    assert result["status"] == "succeeded"
+    assert result["counts"]["frames_written"] == 3
+    assert all(Path(sample["output"]).is_file() for sample in result["samples"])
+    manifest = json.loads((output / "run-manifest.json").read_text(encoding="utf-8"))
+    assert manifest["outputs"] == [sample["output"] for sample in manifest["samples"]]
+
+
+def test_extract_encoding_failure_is_recorded(tmp_path, monkeypatch):
+    from algorithm_tools.video import extract
+    source = tmp_path / "encoding-failure.avi"
+    make_video(source, frames=2)
+    monkeypatch.setattr(cv2, "imencode", lambda *args, **kwargs: (False, None))
+    output = tmp_path / "failed-output"
+    result = extract(str(source), str(output), "frame", 1)
+    assert result["status"] == "failed"
+    assert result["counts"]["frames_written"] == 0
+    assert result["counts"]["errors"] == 2
+    assert all(error["error"] == "image_write_failed" for error in result["errors"])
+    assert json.loads((output / "run-manifest.json").read_text())["status"] == "failed"
+
+
+def test_extract_image_write_failure_is_recorded_and_cleaned(tmp_path, monkeypatch):
+    from algorithm_tools.video import extract
+    source = tmp_path / "write-failure.avi"
+    make_video(source, frames=1)
+    original_open = Path.open
+
+    def failing_image_open(path, mode="r", *args, **kwargs):
+        if path.suffix == ".jpg" and mode == "xb":
+            raise OSError("simulated write failure")
+        return original_open(path, mode, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "open", failing_image_open)
+    output = tmp_path / "write-failure-output"
+    result = extract(str(source), str(output), "frame", 1)
+    assert result["status"] == "failed"
+    assert result["counts"]["frames_written"] == 0
+    assert not list(output.glob("*.jpg"))
+    assert json.loads((output / "run-manifest.json").read_text())["errors"][0]["error"] == "image_write_failed"

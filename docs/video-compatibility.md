@@ -13,7 +13,7 @@ Python 3.12.11 x86-64，OpenCV headless 4.14.0.94（`cv2.__version__=4.14.0`）�
 | ASCII 输入和含空格/`& []` 的 ASCII 输出路径 | PASS | extract RC 0，写出 4 帧。 |
 | 中文输出目录 `输出 目录 & []` | FAIL | extract RC 1，0 帧、4 个 `image_write_failed`，失败 manifest 写出，源 hash 不变。 |
 
-**缺陷复现：**32×24、4 fps、8 帧合成 MJPEG AVI，运行 `algokit video extract INPUT --output NEW_DIR --mode frame --interval 2 --json`。Windows OpenCV `imwrite` 未能写中文输出路径。建议后续评估 `cv2.imencode` + Python 路径写文件，新增 Unicode 抽帧和 dedup 读回回归测试。当前规避方式是使用纯 ASCII 输出路径。
+**缺陷修复：**根因是 Windows OpenCV `imwrite(path, frame)` 对 Unicode 目标路径写入失败。改为 `cv2.imencode` 编码后通过 `Path.open("xb")` 写入（Python Path 文件接口），异常仍记录为 `image_write_failed`；不改变拒绝覆盖和 manifest 协议。新增中文/特殊字符输入输出及编码失败测试。Windows 全套 pytest：24 passed（含写入失败、中文/特殊字符路径及安装器测试）；Linux 子 Agent 修复快照回归待完成。Dedup 中文路径读回尚未单独覆盖。
 
 ## Linux 实测
 

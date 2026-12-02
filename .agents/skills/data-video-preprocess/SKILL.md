@@ -16,7 +16,7 @@ Use for local video discovery/metadata, frame extraction, repeat-image identific
 ## Before running
 1. Clarify input path, desired output directory, recursive scope, and sampling rule. For interval sampling ask whether the interval means seconds (`--mode time`) or decoded frames (`--mode frame`).
 2. Confirm output is a new directory. The tool refuses to overwrite. Source media is read-only.
-3. Check `algokit version --json`, `algokit doctor --json`; video support requires the optional `algorithm-tools[video]` runtime extra (for a new isolated environment, `scripts/install_runtime.py --venv NEW_PATH --video`). If `algokit` is not on PATH, use only an explicitly configured `ALGBANK_CLI` executable or ask the maintainer to expose the isolated runtime CLI; do not silently fall back to another Python environment or import the source tree. Never install into a global/Conda environment without authorization.
+3. Check `algokit version --json`, `algokit doctor --json`; video support requires the optional `algorithm-tools[video]` runtime extra (for a new isolated environment, `scripts/install_runtime.py --venv NEW_PATH --video`). If `algokit` is not on PATH, use an explicitly configured `ALGBANK_CLI` executable; on Linux user-level installations, the stable launcher is `~/.local/bin/algbank` and reads the CLI path from its installation manifest. The launcher honors `ALGBANK_CLI` as an override. If neither is available, ask the maintainer to expose the isolated runtime CLI; do not silently fall back to another Python environment or import the source tree. Never install into a global/Conda environment without authorization.
 4. Use `algokit video scan INPUT --json` for a read-only inventory first when scope or media validity is uncertain.
 
 ## Commands

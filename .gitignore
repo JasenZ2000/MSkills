@@ -18,3 +18,8 @@ runs/
 
 # Read-only research checkouts are not part of the Skill Bank repository.
 /references/
+
+# Local pytest basetemp directories
+.pytest-tmp-*/
+
+.pytest-run-*/

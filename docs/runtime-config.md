@@ -37,3 +37,10 @@ Skill 以版本化文件形式由当前仓库 checkout 提供，项目级 Codex 
 
 SCP/SSH alias 与密钥/host-key 规则、服务器路径、共享目录、调度 API/schema/auth/幂等语义、ComfyUI endpoint/API version/auth/timeout 均需管理员/服务所有者确认。本文不预设实际值或连通性。
 
+
+
+## 用户级 Skill 分发（Phase 1C.1 验证中）
+
+开发源仍唯一为仓库 `.agents/skills/`。`scripts/install_skills.py --home <isolated-or-user-home> --cli-path <absolute-algokit>` 只安装本项目两个已存在 Skills 到 `<home>/.agents/skills/`，并在 `<home>/.config/algbank/installation-manifest.json` 记录 Skill/tool 版本、contract 和受管理文件。发现任一同名目录或已有 manifest 即拒绝覆盖。CLI 路径可登记到 manifest，调用方可通过 `ALGBANK_CLI` 显式选择该 Runtime；不要求激活其 venv。
+
+Linux 用户级安装器同时提供 `~/.local/bin/algbank` 稳定 Launcher：默认从 manifest 解析 Runtime 绝对路径，`ALGBANK_CLI` 有优先覆盖权。Windows Agent 验证通过 `ALGBANK_CLI` 绝对路径调用；Linux Launcher 本机实测待补。卸载/更新操作目前不自动化。任何清理器必须只处理 manifest 中登记的文件，拒绝符号链接逃逸，并保留未知文件/目录；不得对真实用户 HOME 做未授权安装。
