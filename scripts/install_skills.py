@@ -58,7 +58,10 @@ def install(source_root: Path, home: Path, cli_path: str | None = None) -> dict:
             shutil.copytree(source, target)
             created.append(target)
         launcher_target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(launcher_source, launcher_target)
+        # Normalize checkout line endings so the POSIX shebang never ends in CRLF.
+        launcher_text = launcher_source.read_text(encoding="utf-8")
+        with launcher_target.open("w", encoding="utf-8", newline="\n") as launcher_file:
+            launcher_file.write(launcher_text)
         launcher_target.chmod(0o755)
         created.append(launcher_target)
         manifest_path.parent.mkdir(parents=True, exist_ok=True)

@@ -43,6 +43,8 @@ def test_user_skill_installer_records_manifest_and_runtime(tmp_path):
     assert len(manifest["managed_files"]) >= 3
     launcher = home / manifest["launcher"]
     assert launcher.is_file() and "#!/usr/bin/env python3" in launcher.read_text(encoding="utf-8")
+    assert launcher.read_bytes().startswith(b"#!/usr/bin/env python3\n")
+    assert b"\r" not in launcher.read_bytes()
 
 
 def test_user_skill_installer_refuses_collision_without_overwrite(tmp_path):
