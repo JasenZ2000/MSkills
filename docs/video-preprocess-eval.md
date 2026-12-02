@@ -42,7 +42,7 @@ Those tool behaviors have offline tests where applicable, but they are not claim
 
 随后真实 Linux Codex Skill Eval 使用合成视频，工具调用、结构化 JSON、manifest 与图片数均实际断言。4 项通过：自然语言 scan（只读）；frame 间隔抽帧（5 图）；time 模式抽帧（3 图）；frame 抽取 + pixel 精确去重（5 帧，1 kept / 4 duplicate）。各 run manifest 均为 `succeeded`，合成源视频 SHA-256 前后一致。Agent Eval 部分通过，错误和负向路由尚未覆盖。
 
-实际 JSONL 位于 Linux 独立测试区；修复快照兼容性测试另存于隔离子目录。逐项脱敏事件摘要待维护者复核后入库；服务器私有绝对路径不写入仓库。
+实际 JSONL 位于 Linux 独立测试区；修复快照兼容性测试另存于隔离子目录。最后一次负例批量请求 RC 1、events JSONL 0 字节、无可验证 turn/工具事件，stderr 未显示认证错误；不将该情况归因为 Provider 不可用，也不算任何负例通过。私有绝对路径不写入仓库。
 
 | # | Eval 意图 | 状态 | 证据/原因 |
 |---:|---|---|---|

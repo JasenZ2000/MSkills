@@ -1,6 +1,6 @@
 # Roadmap
 
-阶段按风险和真实反馈推进。Phase 1A/1B/2A 已形成首个 alpha 基线。Phase 2B 已完成 Linux 合成媒体 Tool Matrix 和 Windows 对照复核；Linux Codex 最小模型调用已通过，4 项真实 Skill Eval 通过；错误/负向用例待完成。`codex login status` 非零不作为自定义 Provider 不可用证据。Windows Unicode 输出路径缺陷已修复，Linux 回归待核验。跨账户共享/发布尚未验证。任何阶段默认不触发 GPU 或生产 API。
+阶段按风险和真实反馈推进。Phase 1A/1B/2A 已形成首个 alpha 基线。Phase 2B 已完成 Linux 合成媒体 Tool Matrix 和 Windows 对照复核；Linux Codex 最小模型调用已通过，4 项真实 Skill Eval 通过；错误/负向用例待完成。`codex login status` 非零不作为自定义 Provider 不可用证据。Windows Unicode 输出路径缺陷已修复，Windows/Linux 全量测试均 24 passed。跨账户共享/发布尚未验证。任何阶段默认不触发 GPU 或生产 API。
 
 ## Phase 0 — 设计完成
 
@@ -23,12 +23,12 @@
 ## Phase 2A — 视频预处理业务 Skill（Windows 和 Linux Tool Test 已验证；Linux Agent Eval 另见 Phase 2B）
 
 交付：`data-video-preprocess` Skill、可选 OpenCV Runtime、`algokit video scan|extract|dedup|preprocess`、文件式 Run Manifest 与样本记录。Windows Python 3.12 合成视频测试 17 项通过；真实 Codex CLI 0.168.0 上验证显式 Skill 扫描和自然语言路由/帧间隔抽取，实际检查 JSON、清单及图片文件。详细证据见 `docs/video-preprocess-eval.md`。Linux synthetic AVI/MJPEG、MP4/H.264 Tool Matrix 已通过；VFR、原始 H.264、部门生产媒体和共享账户未验证。Windows Codex 的时间模式、端到端去重和负例/异常路由尚未完成。
-## Phase 2B — 真实 Agent 执行与复盘（工具跨平台测试完成；Skill Eval 部分受阻）
+## Phase 2B — 真实 Agent 执行与复盘（工具跨平台测试完成；Skill Eval 部分完成）
 
-Phase 1B 已验证 doctor 的 Windows Agent→CLI 链路。Phase 2B 的 Linux 工具矩阵已在固定 commit 上通过（17 pytest + 合成 AVI/MJPEG、MP4/H.264 及清单/哈希检查）；Linux Codex 最小调用通过，真实 Skill Eval 已通过 scan、time/frame 抽帧和抽帧+精确去重 4 项，错误及负向用例待补。Windows Unicode 输出路径已修复，Windows pytest 24 passed；Linux 修复回归待测。详情见 `docs/linux-validation.md`、`docs/video-compatibility.md`、`docs/video-preprocess-eval.md`。Phase 2B 不视为全部验收通过；待错误/负向 Agent Eval 与 Linux 修复回归后再完成。
+Phase 1B 已验证 doctor 的 Windows Agent→CLI 链路。Phase 2B 的 Linux 工具矩阵已在固定 commit 上通过（17 pytest + 合成 AVI/MJPEG、MP4/H.264 及清单/哈希检查）；Linux Codex 最小调用通过，真实 Skill Eval 已通过 scan、time/frame 抽帧和抽帧+精确去重 4 项，错误及负向用例待补。Windows 与 Linux Unicode 修复快照全量 pytest 均 24 passed（Linux commit `72bf0be`）。详情见 `docs/linux-validation.md`、`docs/video-compatibility.md`、`docs/video-preprocess-eval.md`。Phase 2B 不视为全部验收通过；待错误/负向 Agent Eval 后再完成。
 ## Phase 1C.1 — 用户级分发最小验证（Windows 已验证，Linux 待补）
 
-已实现用户级安装脚本、manifest-backed Runtime launcher 和 `ALGBANK_CLI` 覆盖；Windows 隔离 HOME 中真实 Codex CLI 从非项目目录发现并调用两个用户级 Skills，提取产物与 manifest 对账通过。独立 Runtime 未激活环境下通过 ALGBANK_CLI 成功定位。Linux 实际 launcher 和跨账户共享权限仍待验证。
+已实现用户级安装脚本、manifest-backed Runtime launcher 和 `ALGBANK_CLI` 覆盖；Windows 隔离 HOME 中真实 Codex CLI 从非项目目录发现并调用两个用户级 Skills，提取产物与 manifest 对账通过。Linux 隔离 HOME 安装与 launcher 版本调用通过；Linux Codex 用户级 discovery 和共享账户权限未测试。
 
 ## Phase 1C — 根据实际需求完善公共组件
 

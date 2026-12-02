@@ -23,3 +23,5 @@ runs/
 .pytest-tmp-*/
 
 .pytest-run-*/
+
+.pytest-current-*/

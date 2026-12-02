@@ -26,6 +26,10 @@
 | Linux 合成视频 Tool Matrix | PASS | AVI/MJPEG、MP4/H.264、scan、time/frame、file/pixel dedup、preprocess+dedup、损坏/缺失/非法/冲突/路径特殊字符、输入 hash 与 manifest 对账均实测。媒体矩阵 JSONL 共 57 行（56 条执行/断言事件 + summary），summary PASS、断言失败 0。 |
 | Linux Codex model smoke | PASS | 既有交互式配置下，`codex exec --skip-git-repo-check --json --sandbox workspace-write` 返回预期，9 行事件含 `turn.completed`。未登录、未改配置；`login status` RC 1 不作 Provider 不可用判断。 |
 | Linux Codex Skill Eval | PARTIAL | scan、time、frame、抽帧+pixel dedup 共 4 个真实案例通过；错误和负向案例未测。真实事件留在服务器隔离测试区。 |
+| Linux negative Agent Eval | NOT TESTED | 最后一次批量负例调用 RC 1，events JSONL 0 字节、无可验证 Codex turn/工具事件，stderr 未显示认证错误。所有案例均保持 NOT TESTED；未重试认证。 |
+| Unicode 修复快照全量 pytest | PASS | Commit `72bf0be552b755b48bda496c53abc9b966b567d3`，Linux Python 隔离环境全量 24 passed（2.25 秒），包括 Unicode/special-path 视频写入及安装器测试。测试通过将 snapshot `src` 加入 `PYTHONPATH`，避免误导入已安装旧包。 |
+| Linux 用户级 installer/manifest/launcher | PASS | `72bf0be` 隔离 HOME 安装两个 Skills；manifest 断言通过；launcher shebang 为 LF、可执行；未激活 venv、未设置 `ALGBANK_CLI`，直接执行 `~/.local/bin/algbank version --json` 返回 tool 0.1.0 / contract 1。 |
+| Linux Codex 用户级 Skill discovery | NOT TESTED | 最新隔离 HOME doctor 命令在产生事件前 RC 127；最近负例 batch RC 1 且无事件。之前 doctor/invalid-path 调用因 algokit/launcher 定位失败，不算 Skill/业务 Eval 通过。 |
 | VFR / 原始 H.264 / 生产数据 / 共享安装 | NOT TESTED | 本轮未执行。 |
 
 安装器重试成功耗时 16 秒；日志、版本、CLI JSON 和完整 pytest 结果在 `test-results/phase2b-linux/runtime-installer*.log`。媒体矩阵 JSONL、Codex 授权状态日志也保留在该目录及服务器原始日志目录。媒体 fixture 和输出不删除，供维护者复核。首次媒体脚本错误假定 scan JSON 有 `status` 字段而中止；按真实 schema 修正测试脚本后重新运行，最终 56 events 全部断言通过。该次脚本错误不算产品缺陷或通过证据。
@@ -48,4 +52,4 @@ OpenAI Codex 技能文档描述仓库 `.agents/skills`、用户 `$HOME/.agents/s
 
 1. 安装器现已在全新隔离 venv 端到端 PASS（缓存命中，16 秒）；网络首次下载慢于 120 秒的限制应作为环境注意事项记录。
 2. 模型 smoke 与四个正向 Skill Eval 已通过；错误及负向 Agent Eval 尚待完成。不得依据 `login status` 推断 Provider 不可用。
-3. Windows Unicode 输出修复已实现，24 项 Windows 测试通过；Linux 修复快照回归仍待完成，见 `video-compatibility.md`。
+3. Windows Unicode 输出修复已实现；Windows 与 Linux 修复快照全量 pytest 均 24 passed，Linux 命令使用 commit `72bf0be` 并将 snapshot source 加入 `PYTHONPATH`，见 `video-compatibility.md`。
