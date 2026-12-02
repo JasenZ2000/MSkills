@@ -6,15 +6,15 @@ The behavior suite is `.agents/skills/algbank-setup/evals/evals.json`. Tool test
 
 | Case | Status | Evidence |
 |---|---|---|
-| Runtime discovery and video dependency verification | See current pytest result | `tests/test_setup_runtime.py` |
-| Missing optional video dependency | See current pytest result | `tests/test_setup_runtime.py` |
-| Read-only plan and exact target | See current pytest result | `tests/test_setup_runtime.py` |
-| Reuse and persistent registration | See current pytest result | `tests/test_setup_runtime.py` |
-| Installer failure does not register | See current pytest result | `tests/test_setup_runtime.py` |
-| Plan drift stops apply | See current pytest result | `tests/test_setup_runtime.py` |
-| Optional user-level Skill distribution | See current pytest result | `tests/test_setup_runtime.py`, `tests/test_installer.py` |
+| Runtime discovery and video dependency verification | **PASS** | Real local Runtime probe: tool 0.1.0, contract 1, Python 3.12.11, OpenCV 4.14.0; missing Profile reported but not treated as blocking. |
+| Missing optional video dependency | **PASS** | Mocked import failure is classified as missing capability; does not mutate the candidate. |
+| Read-only plan and exact target | **PASS** | Mocked missing Runtime returns a deterministic target and makes no filesystem changes. |
+| Reuse and persistent registration | **PASS** | Mocked test plus real CLI integration using a temporary registry; second process/check resolves `already_ready`. |
+| Installer failure does not register | **PASS** | Mocked nonzero installer result; no Runtime record is written. |
+| Plan drift stops apply | **PASS** | Changed expected action/target exits without writing a record. |
+| Optional user-level Skill distribution | **PASS** | `--include-setup` copies Skill/bootstrap and records source checkout; default install remains unchanged. |
 
-Real Codex Agent Eval status is recorded below after execution. Never count an unexecuted case as passed.
+Validation command: `python -m pytest -q --basetemp <isolated-temp>` — **35 passed** (8 Setup-specific tests included); `python scripts/validate_skills.py` — 4 Skills and template valid; `python -m compileall -q src scripts tests` and `git diff --check` passed. A real post-Setup local video scan also returned 9 videos, 0 scan errors, with no Server Profile. Real Codex Agent Eval status is recorded below. Never count an unexecuted case as passed.
 
 ## Real Agent Eval
 
